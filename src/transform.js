@@ -425,9 +425,9 @@ async function run(input) {
     return Math.round((to.getTime() - from.getTime()) / MS_PER_DAY);
   }
 
-  function todayMadridKey() {
+  function todayKeyIn(timeZone) {
     const parts = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Europe/Madrid",
+      timeZone,
       year: "numeric",
       month: "2-digit",
       day: "2-digit"
@@ -594,7 +594,10 @@ async function run(input) {
 
   const firstStage = stages[0];
   const lastStage = stages[stages.length - 1];
-  const currentDateKey = todayMadridKey();
+  // "Today" tracks the user's selected display timezone, not always Madrid's
+  // calendar date—otherwise the plugin flips to the next stage hours before
+  // it's actually tomorrow for someone viewing from e.g. US Eastern.
+  const currentDateKey = todayKeyIn(displayTimeZone);
 
   // When the selected season isn't currently racing (its dates are in the
   // past or the future), there's no "today's stage" to point to. Rather than
